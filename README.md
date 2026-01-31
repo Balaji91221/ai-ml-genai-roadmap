@@ -461,13 +461,14 @@ This repository is designed to be your **complete learning companion** for Artif
 | Module | Description | Duration | Prerequisites |
 |--------|-------------|----------|---------------|
 | [01-transformer-deep-dive](./05-generative-ai/01-transformer-deep-dive/) | Complete transformer architecture | 2 weeks | Phase 4 |
-| [02-large-language-models](./05-generative-ai/02-large-language-models/) | GPT, BERT, LLaMA, Mistral | 2-3 weeks | Transformers |
+| [02-large-language-models](./05-generative-ai/02-large-language-models/) | GPT, BERT, LLaMA, Mistral, Claude | 2-3 weeks | Transformers |
 | [03-prompt-engineering](./05-generative-ai/03-prompt-engineering/) | Effective prompting techniques | 1-2 weeks | LLM basics |
 | [04-fine-tuning-llms](./05-generative-ai/04-fine-tuning-llms/) | LoRA, QLoRA, PEFT | 2 weeks | Prompt engineering |
-| [05-rag-systems](./05-generative-ai/05-rag-systems/) | Retrieval augmented generation | 2-3 weeks | LLMs & embeddings |
+| [05-rag-systems](./05-generative-ai/05-rag-systems/) | Retrieval augmented generation, VannaAI, MindsDB | 2-3 weeks | LLMs & embeddings |
 | [06-ai-agents](./05-generative-ai/06-ai-agents/) | LangChain, AutoGen, CrewAI | 2 weeks | RAG basics |
 | [07-diffusion-models](./05-generative-ai/07-diffusion-models/) | Stable Diffusion, DALL-E | 2 weeks | Deep learning |
-| [08-multimodal-ai](./05-generative-ai/08-multimodal-ai/) | Vision-language models | 2 weeks | All previous |
+| [08-multimodal-ai](./05-generative-ai/08-multimodal-ai/) | Vision-language models, Audio models | 2 weeks | All previous |
+| [09-code-generation](./05-generative-ai/09-code-generation/) | Claude Code, Copilot, Code Llama | 1-2 weeks | LLM basics |
 
 ### 🚀 Phase 6: Production & Advanced Topics (Expert)
 
@@ -764,6 +765,428 @@ ai-ml-genai-roadmap/
 ![Pinecone](https://img.shields.io/badge/Pinecone-000000?style=flat&logo=pinecone&logoColor=white)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6F61?style=flat&logoColor=white)
 ![Weaviate](https://img.shields.io/badge/Weaviate-01C0C8?style=flat&logoColor=white)
+
+### Database & Data Tools
+![MindsDB](https://img.shields.io/badge/MindsDB-00BFFF?style=flat&logoColor=white)
+![VannaAI](https://img.shields.io/badge/VannaAI-6366F1?style=flat&logoColor=white)
+
+---
+
+## 🤖 Generative AI Models & Architectures
+
+### 📊 Model Categories Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    GENERATIVE AI MODELS LANDSCAPE (2026)                    │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                     🔤 TEXT MODELS                                   │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │                                                                      │   │
+│  │  PROPRIETARY:                    OPEN SOURCE:                        │   │
+│  │  ├─ Claude 3.5 Sonnet           ├─ LLaMA 3.1 (Meta)                 │   │
+│  │  ├─ GPT-4 Turbo                 ├─ Mistral 7B/Large                 │   │
+│  │  ├─ Claude Code (Latest)         ├─ Qwen 2.5                        │   │
+│  │  └─ Gemini 2.0                  ├─ PHI-4 (Microsoft)                │   │
+│  │                                 └─ Llama Guard (Safety)              │   │
+│  │                                                                      │   │
+│  │  Use Cases: Chatbots, Content generation, Code assistance           │   │
+│  │  Parameters: 7B - 200B+                                             │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │              📝 TEXT EMBEDDING MODELS                               │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │                                                                      │   │
+│  │  PROPRIETARY:                    OPEN SOURCE:                        │   │
+│  │  ├─ OpenAI text-embedding-3      ├─ all-MiniLM-L6-v2               │   │
+│  │  ├─ Claude embeddings            ├─ jina-embeddings-v2              │   │
+│  │  └─ Cohere Embeddings            ├─ bge-base-en-v1.5 (BAAI)         │   │
+│  │                                 ├─ nomic-embed-text                 │   │
+│  │                                 └─ Sentence Transformers (SBERT)    │   │
+│  │                                                                      │   │
+│  │  Use Cases: Search, similarity matching, RAG, clustering            │   │
+│  │  Output Dimension: 384 - 3072                                       │   │
+│  │  Speed: Fast inference, can run on CPU                              │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │              🖼️  IMAGE GENERATION MODELS                            │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │                                                                      │   │
+│  │  PROPRIETARY:                    OPEN SOURCE:                        │   │
+│  │  ├─ DALL-E 3                     ├─ Stable Diffusion 3.5            │   │
+│  │  ├─ Midjourney                   ├─ ControlNet                       │   │
+│  │  └─ Adobe Firefly                ├─ LoRA Fine-tuning                │   │
+│  │                                 └─ Flux (Black Forest Labs)         │   │
+│  │                                                                      │   │
+│  │  Use Cases: Art generation, product visualization, design          │   │
+│  │  Quality: Photorealistic, stylized, anime                          │   │
+│  │  Resolution: 512x512 - 1024x1024+ (depending on model)             │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │              🔊 AUDIO MODELS                                        │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │                                                                      │   │
+│  │  TEXT-TO-SPEECH:                 SPEECH-TO-TEXT:                    │   │
+│  │  ├─ Eleven Labs (Proprietary)    ├─ Whisper (OpenAI, OSS)          │   │
+│  │  ├─ Microsoft Azure (Azure)      ├─ NeMo Conformer (NVIDIA)        │   │
+│  │  ├─ Google Cloud TTS             └─ Wav2Vec2 (Meta)                │   │
+│  │  └─ StyleTTS2 (Open Source)                                        │   │
+│  │                                  MUSIC GENERATION:                  │   │
+│  │  VOICE CLONING:                  ├─ MusicGen (Meta)                │   │
+│  │  ├─ ElevenLabs Voice Cloning      ├─ Audiocraft                     │   │
+│  │  ├─ Descript Overdub             └─ Harmonai Dance Diffusion       │   │
+│  │  └─ OpenVoice (Open Source)                                        │   │
+│  │                                                                      │   │
+│  │  Use Cases: Voiceovers, transcription, music creation, dubbing     │   │
+│  │  Quality: Natural sounding, multi-lingual support                  │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │           🎬 MULTIMODAL & VISION MODELS                            │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │                                                                      │   │
+│  │  IMAGE UNDERSTANDING:            TEXT-TO-VIDEO:                     │   │
+│  │  ├─ GPT-4V / Claude 3.5 Vision  ├─ OpenAI Sora                      │   │
+│  │  ├─ Gemini Pro Vision            ├─ Runway Gen-3                     │   │
+│  │  └─ LLaVA / BakLLaVA (OSS)       ├─ Pika 2.0                        │   │
+│  │                                  └─ SVD (Stable Video)              │   │
+│  │  USE CASES:                      VIDEO UNDERSTANDING:               │   │
+│  │  • Image captioning              ├─ GPT-4V (Video frames)           │   │
+│  │  • Visual question answering     ├─ LLaVA Video (OSS)              │   │
+│  │  • Object detection              └─ VideoPoet                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │        💻 CODE GENERATION & DEVELOPMENT MODELS                      │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │                                                                      │   │
+│  │  INTERACTIVE CODING:             SPECIALIZED CODE:                  │   │
+│  │  ├─ Claude Code (Latest - 2026)  ├─ Code Llama 70B                 │   │
+│  │  ├─ GitHub Copilot (GPT-4 based) ├─ StarCoder (HuggingFace)        │   │
+│  │  ├─ Cursor (AI IDE)              ├─ DeepSeek Coder                  │   │
+│  │  └─ Amazon CodeWhisperer         ├─ Replit Code Models             │   │
+│  │                                  └─ Phind-CodeLlama                 │   │
+│  │                                                                      │   │
+│  │  FEATURES:                                                          │   │
+│  │  • Real-time code completion, debugging, refactoring               │   │
+│  │  • Multi-language support (Python, JS, Go, Rust, etc.)             │   │
+│  │  • Context-aware suggestions from entire codebase                  │   │
+│  │  • Security vulnerability detection                                │   │
+│  │  • Unit test generation                                            │   │
+│  │  • Documentation generation                                        │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │        🗄️  DATA & SQL INTELLIGENCE MODELS                           │   │
+│  ├─────────────────────────────────────────────────────────────────────┤   │
+│  │                                                                      │   │
+│  │  VannaAI - SQL Query Generation:                                   │   │
+│  │  ├─ Description: Converts natural language to SQL queries          │   │
+│  │  ├─ Features: Automatic column context, few-shot learning          │   │
+│  │  ├─ Use Cases: Business intelligence, data exploration             │   │
+│  │  ├─ Integration: Works with any SQL database                       │   │
+│  │  └─ Training: Self-improves from user corrections                  │   │
+│  │                                                                      │   │
+│  │  MindsDB - Database AI Integration:                                │   │
+│  │  ├─ Description: AI layer on top of databases                      │   │
+│  │  ├─ Features: Predictive analytics, anomaly detection              │   │
+│  │  ├─ Use Cases: Forecasting, classification, recommendation         │   │
+│  │  ├─ Models: Supports AutoML, custom ML models, LLMs                │   │
+│  │  ├─ Query: Native SQL for AI operations                            │   │
+│  │  ├─ Integration: PostgreSQL, MySQL, MongoDB, Snowflake, etc.      │   │
+│  │  └─ Latest (2026): Enhanced LLM integration, streaming support     │   │
+│  │                                                                      │   │
+│  │  KEY BENEFITS:                                                      │   │
+│  │  • Democratizes AI for data analysts                               │   │
+│  │  • No ML expertise needed to leverage AI                           │   │
+│  │  • Real-time predictions and insights                              │   │
+│  │  • Reduced data movement and latency                               │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### 📝 Text Embedding Models (Deep Dive)
+
+**What are Text Embeddings?**
+
+Text embeddings convert text into numerical vectors that capture semantic meaning. They enable:
+- Similarity search and semantic search
+- Retrieval-Augmented Generation (RAG)
+- Clustering and classification
+- Recommendation systems
+
+```
+Text: "The cat sat on the mat"
+           ⬇️ Embedding Model
+Vector: [0.234, -0.891, 0.456, ..., 0.123]  ← 768 or 1536 dimensions
+           ⬇️ Stored in Vector Database
+Searchable & Comparable with other embeddings
+```
+
+**Popular Text Embedding Models (2026):**
+
+| Model | Dimensions | Speed | Accuracy | Best For | License |
+|-------|-----------|-------|----------|----------|---------|
+| OpenAI text-embedding-3-large | 3072 | Medium | Excellent | Production, high precision | Proprietary |
+| OpenAI text-embedding-3-small | 1536 | Fast | Very Good | Cost-effective, general use | Proprietary |
+| all-MiniLM-L6-v2 | 384 | Very Fast | Good | CPU-only, lightweight | Apache 2.0 |
+| jina-embeddings-v2 | 768 | Fast | Excellent | Multilingual, long context | Apache 2.0 |
+| bge-base-en-v1.5 (BAAI) | 768 | Fast | Excellent | English-focused, strong retrieval | MIT |
+| nomic-embed-text | 768 | Fast | Excellent | Long context (8k tokens) | Apache 2.0 |
+| Sentence Transformers (SBERT) | 384-1024 | Fast | Good | Customizable, fine-tunable | Apache 2.0 |
+
+**Use Cases:**
+- **RAG Systems**: Retrieve relevant documents from vector stores
+- **Semantic Search**: Find similar products, articles, code snippets
+- **Clustering**: Group similar documents or users
+- **Recommendation**: Find similar items to recommend
+- **Duplicate Detection**: Identify similar or duplicate records
+
+---
+
+### 🤖 Text Generation Models (Language Models)
+
+**What are Language Models?**
+
+Language models generate human-like text by predicting the next token based on context. They power:
+- Chatbots and conversational AI
+- Content generation (blogs, emails, code)
+- Summarization and translation
+- Question answering
+
+```
+Input: "The future of AI is"
+           ⬇️ Language Model
+Output: "The future of AI is incredibly promising with advances in..."
+```
+
+**Top Language Models (2026):**
+
+| Model | Provider | Size | Context | Strengths | Best For |
+|-------|----------|------|---------|-----------|----------|
+| Claude 3.5 Sonnet | Anthropic | Unknown | 200K | Safety, reasoning, code | Production, complex tasks |
+| GPT-4 Turbo | OpenAI | ~1.3T | 128K | Versatility, multimodal | General purpose |
+| LLaMA 3.1 (405B) | Meta | 405B | 128K | Performance, open-source | Research, fine-tuning |
+| Mistral Large | Mistral | 123B | 32K | Efficiency, reasoning | High-performance OSS |
+| Qwen 2.5 | Alibaba | 72B | 128K | Multilingual, fast | Global audiences |
+| PHI-4 | Microsoft | 14B | 4K | Efficient, reasoning | Edge deployment |
+| Llama Guard 3 | Meta | 8B | 8K | Safety classification | Content moderation |
+
+**Comparison: Proprietary vs Open Source**
+
+| Aspect | Proprietary (Claude, GPT-4) | Open Source (LLaMA, Mistral) |
+|--------|---------------------------|--------------------------|
+| Cost | API-based (per token) | Free to download & run |
+| Customization | Limited | Full fine-tuning support |
+| Privacy | Data sent to provider | Local/private deployment |
+| Performance | State-of-the-art | Rapidly improving |
+| Dependencies | Cloud dependency | Self-hosted option |
+| Community | Large | Growing rapidly |
+
+---
+
+### 🖼️ Image Generation & Vision Models
+
+**What are Image Models?**
+
+Image generation models create new images from text descriptions. Vision models understand and analyze images.
+
+```
+Text Prompt: "A serene landscape with mountains and a lake at sunset"
+           ⬇️ Diffusion Model / Text-to-Image
+Output: [Generated photorealistic image]
+```
+
+**Image Generation Models (2026):**
+
+| Model | Provider | Quality | Speed | Cost | Best For |
+|-------|----------|---------|-------|------|----------|
+| DALL-E 3 | OpenAI | Excellent | Medium | $$$ | Commercial art |
+| Stable Diffusion 3.5 | Stability AI | Excellent | Fast | Free/Low | Customization, fine-tuning |
+| Midjourney | Midjourney Inc | Artistic | Medium | $$ | Creative, artistic |
+| Adobe Firefly | Adobe | Excellent | Medium | $$ | Professional design |
+| Flux | Black Forest Labs | Excellent | Very Fast | Free/Low | High-quality OSS |
+| ControlNet | Community | Good | Fast | Free | Precise control, conditioning |
+
+**Image Understanding Models:**
+
+| Model | Provider | Capabilities |
+|-------|----------|--------------|
+| GPT-4V | OpenAI | Image description, VQA, OCR |
+| Claude 3.5 Vision | Anthropic | Detailed analysis, counting, layout |
+| Gemini Pro Vision | Google | Multimodal reasoning |
+| LLaVA / BakLLaVA | Open Source | Vision-language reasoning |
+
+**Use Cases:**
+- Product visualization and e-commerce
+- Graphic design and marketing materials
+- Medical imaging analysis and diagnosis
+- Architectural visualization
+- Game asset generation
+- Social media content creation
+
+---
+
+### 🔊 Audio Models (Speech & Music)
+
+**Text-to-Speech (TTS) Models:**
+
+Convert text into natural-sounding speech with multiple voices and styles.
+
+```
+Text: "Hello, how can I help you today?"
+           ⬇️ TTS Model
+Output: [Audio file with natural voice]
+```
+
+| Model | Provider | Quality | Languages | Features | Best For |
+|-------|----------|---------|-----------|----------|----------|
+| Eleven Labs | Eleven Labs | Premium | 30+ | Voice cloning, emotion | Commercial apps |
+| StyleTTS2 | Open Source | Excellent | Configurable | Style control, emotion | Research |
+| Azure Speech | Microsoft | Very Good | 100+ | Real-time, SSML support | Enterprise |
+| Google Cloud TTS | Google | Very Good | 100+ | Neural voices, tuning | Scale |
+
+**Speech-to-Text (STT) Models:**
+
+Convert audio into text transcription.
+
+| Model | Provider | Accuracy | Languages | Speed | Best For |
+|-------|----------|----------|-----------|-------|----------|
+| Whisper | OpenAI | 95%+ | 99+ | Real-time | Production |
+| Conformer | NVIDIA | 95%+ | Multiple | Very Fast | Real-time |
+| Wav2Vec2 | Meta | 90%+ | 50+ | Fast | Multilingual |
+
+**Music Generation Models:**
+
+Create original music from text descriptions or styles.
+
+| Model | Provider | Output | Use Cases |
+|-------|----------|--------|-----------|
+| MusicGen | Meta | Audio | Background music, style transfer |
+| Audiocraft | Meta | Audio | Music composition, effects |
+| OpenVoice | Open Source | Audio | Voice cloning, style transfer |
+
+**Voice Cloning & Enhancement:**
+- **Descript Overdub**: AI dubbing and voice replacement
+- **ElevenLabs Voice Cloning**: Create digital voices from samples
+- **OpenVoice**: Fast voice cloning (open-source)
+
+---
+
+### 💻 Code Generation Models (Latest 2026)
+
+**Claude Code (Latest 2026):**
+
+Revolutionary AI-assisted development environment that goes beyond traditional copilots.
+
+**Features:**
+- **Multifile Editing**: Edit multiple files in a single request
+- **Project Understanding**: Full awareness of codebase structure and dependencies
+- **Test Generation**: Automatic unit test creation
+- **Refactoring**: Suggests and implements code improvements
+- **Debugging**: Identifies and fixes bugs with explanations
+- **Architecture Planning**: Helps design system architecture
+- **Performance Optimization**: Suggests optimization strategies
+- **Documentation**: Auto-generates code comments and docs
+- **Language Support**: Python, JavaScript, TypeScript, Java, Go, Rust, C++, and more
+
+**Code Generation Models Comparison:**
+
+| Model | Provider | Strengths | Best For |
+|-------|----------|-----------|----------|
+| Claude Code 2026 | Anthropic | Multifile, reasoning, architecture | Full project development |
+| GitHub Copilot | Microsoft | Fast, inline suggestions, VSCode | IDE integration |
+| Code Llama 70B | Meta | Open-source, customizable | Self-hosted, fine-tuning |
+| Cursor | Cursor Inc | IDE-integrated, fast | Development experience |
+| StarCoder | HuggingFace | Open-source, license-aware | Community, research |
+| DeepSeek Coder | DeepSeek | Efficient, fast | Production deployment |
+
+---
+
+### 🗄️ Data & Database AI (VannaAI & MindsDB)
+
+**VannaAI: Natural Language to SQL**
+
+VannaAI bridges the gap between business users and databases by converting natural language queries to SQL.
+
+**Architecture:**
+```
+User: "What were total sales last month?"
+        ⬇️ VannaAI (LLM-powered)
+SQL: SELECT SUM(amount) FROM sales WHERE MONTH(date) = MONTH(CURDATE()-INTERVAL 1 MONTH)
+        ⬇️ Execute on Database
+Result: Display to user in natural language
+```
+
+**Key Features:**
+- **Few-Shot Learning**: Learns from your schema and example queries
+- **Multi-Database Support**: Works with any SQL database
+- **DDL/Documentation Integration**: Understands your database schema
+- **Query Correction**: Self-improves from user feedback
+- **Performance**: Runs locally, no data sent to external APIs
+- **Integration**: Works with Streamlit, FastAPI, web applications
+
+**Best For:**
+- Business intelligence dashboards
+- Self-service analytics
+- Citizen data scientists
+- Reducing SQL expertise requirements
+
+---
+
+**MindsDB: AI Layers for Databases (Latest 2026)**
+
+MindsDB extends databases with native AI capabilities, enabling predictive analytics without leaving SQL.
+
+**Architecture:**
+```
+User: CREATE PREDICTOR sales_forecast FROM sales_data
+        ⬇️ MindsDB (AutoML)
+             ├─ Feature engineering
+             ├─ Model selection
+             └─ Training
+        ⬇️ Native SQL Integration
+Query: SELECT * FROM sales_forecast WHERE date > '2026-02-01'
+Result: Predictions with confidence scores
+```
+
+**Features:**
+- **Native SQL for AI**: `SELECT * FROM models.my_predictor WHERE condition = 'X'`
+- **AutoML**: Automatic feature engineering and model selection
+- **LLM Integration**: Connect to Claude, GPT, LLaMA for complex queries
+- **Real-time Predictions**: Sub-millisecond prediction latency
+- **Multi-Model Support**: Regression, classification, time-series, clustering
+- **Multi-Database**: PostgreSQL, MySQL, MongoDB, Snowflake, BigQuery, etc.
+- **Streaming Support**: Real-time data streams and predictions (Latest 2026)
+- **Time-Series Forecasting**: Built-in temporal models
+- **Anomaly Detection**: Identify unusual patterns automatically
+
+**Use Cases:**
+- **Demand Forecasting**: Predict product demand for inventory
+- **Churn Prediction**: Identify at-risk customers
+- **Fraud Detection**: Real-time anomaly detection
+- **Price Optimization**: Dynamic pricing recommendations
+- **Customer Lifetime Value**: Predict customer value
+- **Time-Series Analysis**: Forecast trends, seasonality detection
+
+**Comparison: VannaAI vs MindsDB**
+
+| Aspect | VannaAI | MindsDB |
+|--------|---------|---------|
+| Primary Use | SQL Query Generation | Predictive Analytics |
+| Input | Natural Language Questions | SQL INSERT & SELECT |
+| Output | SQL Queries | Data + Predictions |
+| ML Complexity | Query construction | Full ML pipeline |
+| Learning Curve | Very Low | Low to Medium |
+| Best For | Reporting & BI | Forecasting & Analytics |
 
 ---
 
