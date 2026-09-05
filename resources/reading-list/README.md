@@ -90,6 +90,7 @@
 
 ### Newsletters
 - [The Batch (Andrew Ng)](https://www.deeplearning.ai/the-batch/)
+- [AI Weekly](https://aiweekly.co/) - Discover what AI experts are reading and sharing right now
 - [Import AI](https://jack-clark.net/)
 - [ML News](https://mldaily.substack.com/)
 - [Ahead of AI](https://magazine.sebastianraschka.com/)
